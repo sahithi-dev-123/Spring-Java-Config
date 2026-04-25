@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+<!---
+<bean id="cartify" class="com.mvn.first.Cartify">
+       <property name="count" value="0"></property>
+       <property name="com" ref="lap"></property>
+</bean> 
+-->
+
+<bean id="cartify" class="spring.java.config.Cartify" autowire="byName">   <!-- Autowire can be done byName and byType. byType works for single type of object-->
+       <property name="count" value="0"></property>
+       <!---   <property name="com" ref="com"></property>    --> <!-- Auotwire works if this explicit implementation isn't there-->
+     
+     
+       <!--Inner Bean-->
+       
+       <property name="com"> 
+       
+            <bean id="com2" class="spring.java.config.Laptop">
+                 <property name="laptopId" value="0"> </property>
+                 <property name="Name" value="Dell"> </property>
+            </bean>
+       </property>
+</bean>
+
+<!--
+<bean id="lap" class="com.mvn.first.Laptop" scope="prototype"> 
+--> 
+
+<bean id="com" class="spring.java.config.Laptop" primary="true" lazy-init="true">
+      <constructor-arg type="int" index="0" name="laptopId" value="1234"></constructor-arg>
+      <constructor-arg type="String" index="1" name="Name" value="hp"></constructor-arg>    <!-- constructor Injection -->
+      <property name="laptopId" value="0"></property>     <!-- Setter Injection -->
+      
+</bean>
+
+<bean id="com3" class="spring.java.config.Desktop">
+</bean>
+
+</beans>
